@@ -1,0 +1,67 @@
+[build-system]
+# license-files (PEP 639) needs setuptools >= 77
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "admiser"
+# Single source of truth for the version: src/admiser/_version.py
+dynamic = ["version"]
+description = "A unified optimal control problem solver based on the control parametrization approach enhanced by automatic differentiation"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Authors"}]
+# `X | None` runtime annotations (used in problem_definition.py) need 3.10
+requires-python = ">=3.10"
+keywords = [
+  "optimal control",
+  "control parametrization",
+  "automatic differentiation",
+  "trajectory optimization",
+  "nonlinear programming",
+  "JAX",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+  "numpy",
+  "scipy",
+  "matplotlib",
+  # Automatic differentiation. Plain `pip install` brings it on Windows, Linux
+  # and macOS; no compiler is needed.
+  "jax>=0.6",
+]
+
+[project.optional-dependencies]
+# Everything needed to run the test suite. Install with:  pip install -e ".[dev]"
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.dynamic]
+version = {attr = "admiser._version.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# include examples result
+[tool.setuptools.package-data]
+"admiser.examples" = ["notebooks/*.ipynb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Put the tests directory on sys.path so test files can import the conftest
+# helpers directly; this is the recommended layout for a src/ project.
+pythonpath = ["tests"]
